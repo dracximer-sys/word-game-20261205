@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORDSMITH — Anagram Arcade</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ MENU ============ -->
+  <section id="screen-menu" class="screen">
+    <div class="menu-inner">
+      <p class="eyebrow">AN ANAGRAM ARCADE GAME</p>
+      <h1 class="title">WORD<span>SMITH</span></h1>
+      <p class="tagline">Six racks of letters. Eighteen hidden words.<br>
+      Forge them all before the clock runs out.</p>
+
+      <div class="howto">
+        <h2>How to play</h2>
+        <ul>
+          <li><b>Build words</b> from the rack — click tiles or type. Each tile once per word.</li>
+          <li><b>Find the 3 target words</b> in every round to clear it. Shorter words score bonus points.</li>
+          <li><b>Targets pay 20 pts/letter</b>, bonus words 5 pts/letter. Every 3rd word in a row scores double.</li>
+          <li><b>Hint (−25 pts)</b> reveals the first letter of a hidden target. <b>Shuffle</b> re-deals the rack.</li>
+          <li>Clear a round early for <b>+100 pts and +5 pts per second left</b>. Six rounds, then your rank.</li>
+        </ul>
+      </div>
+
+      <button id="btn-play" class="btn primary big" type="button">▶&nbsp; Play</button>
+      <p id="menu-best" class="best-line"></p>
+
+      <div class="rounds-preview">
+        <span>1 · Warm-Up</span><span>2 · Silent Letters</span><span>3 · Heart of the Matter</span>
+        <span>4 · Designed to Win</span><span>5 · The Long Game</span><span>6 · Grand Finale</span>
+      </div>
+      <p class="foot">100% offline — no network, no install. Best score is saved on this device.</p>
+    </div>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section id="screen-game" class="screen hidden">
+    <header class="hud">
+      <div class="hud-left">
+        <span class="logo-mini">WORDSMITH</span>
+        <span id="hud-round" class="hud-round">Round 1/6</span>
+      </div>
+      <div class="hud-timer">
+        <span id="hud-timer-text" class="timer-text">1:00</span>
+        <div class="timer-bar"><div id="hud-timer-fill" class="timer-fill"></div></div>
+      </div>
+      <div class="hud-right">
+        <span id="hud-streak" class="streak"></span>
+        <span class="score-wrap">SCORE <b id="hud-score">0</b></span>
+        <button id="btn-mute" class="btn small" type="button">🔊 Sound</button>
+        <button id="btn-pause" class="btn small" type="button">⏸ Pause</button>
+      </div>
+    </header>
+
+    <div class="game-body">
+      <div class="targets-panel">
+        <h2>Hidden targets</h2>
+        <div id="targets"></div>
+        <p id="hint-box" class="hint-box"></p>
+      </div>
+
+      <div class="play-panel">
+        <div id="current-word" class="current-word empty">&nbsp;</div>
+        <div id="rack" class="rack"></div>
+        <div class="controls">
+          <button id="btn-shuffle" class="btn" type="button">⇄ Shuffle</button>
+          <button id="btn-hint" class="btn" type="button">Hint −25</button>
+          <button id="btn-back" class="btn" type="button">⌫ Delete</button>
+          <button id="btn-clear" class="btn" type="button">✕ Clear</button>
+          <button id="btn-submit" class="btn primary" type="button">✓ Submit ⏎</button>
+        </div>
+        <p id="msg" class="msg"></p>
+      </div>
+
+      <div class="found-panel">
+        <h2>Words found <span id="found-count" class="found-count"></span></h2>
+        <div id="found-list" class="found-list"></div>
+        <p class="keys-hint">Type letters or click tiles · Enter submits · Backspace deletes · Esc clears</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ROUND END ============ -->
+  <div id="overlay-round" class="overlay hidden">
+    <div class="card">
+      <h2 id="round-title">Round cleared!</h2>
+      <div id="round-lines" class="breakdown"></div>
+      <button id="btn-next" class="btn primary big" type="button">Next round →</button>
+    </div>
+  </div>
+
+  <!-- ============ PAUSE ============ -->
+  <div id="overlay-pause" class="overlay hidden">
+    <div class="card">
+      <h2>Paused</h2>
+      <p class="muted">Take a breath. The letters will wait.</p>
+      <div class="btn-row">
+        <button id="btn-resume" class="btn primary" type="button">Resume</button>
+        <button id="btn-restart" class="btn" type="button">Restart game</button>
+        <button id="btn-quit" class="btn" type="button">Quit to menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ RESULTS ============ -->
+  <section id="screen-results" class="screen hidden">
+    <div class="results-inner">
+      <p class="eyebrow">THE FORGE IS DONE</p>
+      <h1 class="title small">Your rank: <span id="res-rank">Wordsmith</span></h1>
+      <p class="big-score"><span id="res-score">0</span> <small>points</small></p>
+      <div class="stats-grid">
+        <div class="stat"><span class="stat-num" id="res-words">0 / 0</span><span class="stat-label">words found</span></div>
+        <div class="stat"><span class="stat-num" id="res-accuracy">0%</span><span class="stat-label">accuracy</span></div>
+        <div class="stat"><span class="stat-num" id="res-best">—</span><span class="stat-label">best word</span></div>
+      </div>
+      <p id="res-best-score" class="best-line"></p>
+      <div class="btn-row">
+        <button id="btn-again" class="btn primary big" type="button">↻ Play again</button>
+        <button id="btn-menu" class="btn big" type="button">Menu</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="selftest" class="selftest"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
